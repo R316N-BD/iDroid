@@ -51,7 +51,9 @@ final class UpdateSite {
             URI uri = new URI(location);
             if (uri.isAbsolute()) {
                 String authority = uri.getRawAuthority();
+                // Restrict the authority to ASCII before Unicode case folding.
                 if (!"https".equalsIgnoreCase(uri.getScheme())
+                        || authority == null || !authority.matches("[A-Za-z0-9.:]+")
                         || !("github.com".equalsIgnoreCase(authority)
                         || "github.com:443".equalsIgnoreCase(authority))) return null;
             } else if (!location.startsWith("/") || location.startsWith("//")) {

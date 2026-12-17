@@ -32,6 +32,8 @@ public class UpdateSiteTest {
                 "https://user@github.com/tiann/iDroid/releases/tag/v0.9",
                 "https://github.com:8443/tiann/iDroid/releases/tag/v0.9",
                 "https://github.com.example.invalid/tiann/iDroid/releases/tag/v0.9",
+                "https://g\u0131thub.com/tiann/iDroid/releases/tag/v0.9",
+                "https://g\u0130thub.com:443/tiann/iDroid/releases/tag/v0.9",
                 page + "v 0.9", page + "v0.9%", page + "../v0.9",
                 page + "%2e%2e/v0.9", page + "a//b", page + "%2f", page + "/"})
             if (UpdateSite.tagOf(none) != null) throw new AssertionError(none);
